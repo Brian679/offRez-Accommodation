@@ -1,0 +1,252 @@
+offRez Accommodation Platform - Setup Guide
+=============================================
+
+PROJECT OVERVIEW
+----------------
+offRez is a comprehensive accommodation platform with:
+- Django REST API backend
+- Responsive web frontend (HTML/Bootstrap/JS)
+- Kivy mobile application
+- Admin panel for property and payment management
+
+TECH STACK
+----------
+Backend: Django 6.0, Django REST Framework
+Frontend Web: HTML5, Bootstrap 5, JavaScript
+Mobile: Python Kivy
+Database: SQLite (development)
+
+DIRECTORY STRUCTURE
+-------------------
+off_rez_accommodation_platform_1/
+├── offrez_backend/          # Django settings
+├── accommodations/          # Accommodation models and APIs
+├── users/                   # User authentication
+├── payments/                # Payment processing
+├── templates/               # Web frontend
+├── static/                  # Static files
+├── media/                   # Uploaded files
+├── mobile_app/              # Kivy mobile app
+│   └── main.py
+├── manage.py
+├── start.ps1               # Web server startup script
+└── run_mobile.ps1          # Mobile app startup script
+
+QUICK START
+-----------
+
+1. Start the Web Application:
+   .\start.ps1
+
+   This will:
+   - Activate virtual environment
+   - Run database migrations
+   - Populate sample data
+   - Start Django server on http://127.0.0.1:8000
+
+2. Start the Mobile Application (in a new terminal):
+   .\run_mobile.ps1
+
+   This will launch the Kivy mobile app.
+
+DEFAULT CREDENTIALS
+-------------------
+Admin Panel (http://127.0.0.1:8000/admin):
+  Username: admin
+  Password: admin123
+
+Landlord Account:
+  Username: landlord1
+  Password: landlord123
+
+FEATURES IMPLEMENTED
+--------------------
+
+1. HOME PAGE
+   - Grid layout with 6 service categories
+   - Student Accommodation
+   - Long-term Accommodation
+   - Short-term Accommodation
+   - Real Estate
+   - Resorts
+   - Shops to Rent
+
+2. STUDENT ACCOMMODATION
+   - University selection
+   - Accommodation listings per university
+   - Detailed property views
+   - Distance to campus
+   - Ratings and reviews
+   - Review submission
+   - Admin fee system
+   - Contact landlord (after payment)
+   - Google Maps integration (after payment)
+   - Search functionality
+   - Filter bar (Gender, Room Type, Overnight)
+
+3. LONG-TERM & SHORT-TERM ACCOMMODATION
+   - City selection
+   - Similar features as student accommodation
+   - No admin fee required
+
+4. ADMIN FEE PAYMENT SYSTEM
+   - Per-student fee calculation
+   - Ecocash payment instructions
+   - Payment confirmation submission
+   - Admin approval system
+   - Valid for 3 landlord contacts per university
+   - Automatic contact tracking
+
+5. USER AUTHENTICATION
+   - Signup as General User or Landlord
+   - Login/Logout
+   - Profile management
+   - Dashboard
+
+6. LANDLORD FEATURES
+   - Property upload
+   - Property management dashboard
+   - Admin approval required before listing
+   - Image uploads
+
+7. ADMIN PANEL
+   - User management
+   - Property approval/rejection
+   - Payment confirmation approval
+   - University and city management
+   - Review moderation
+
+8. SEARCH & FILTERS
+   - Full-text search on accommodations
+   - Filter by:
+     * Boys Only / Girls Only / Mixed / All
+     * Single Room / 2 Sharing / 3 Sharing / 4 Sharing
+     * Overnight allowed
+   - Filter bar at bottom (0%, 100% width, 10% height)
+
+9. RESPONSIVE WEB DESIGN
+   - Mobile-friendly
+   - Bootstrap 5
+   - Same design as mobile app
+   - Black and yellow color scheme (off=black, Rez=yellow)
+
+10. MOBILE APP (KIVY)
+    - Complete feature parity with web
+    - Native mobile interface
+    - Same backend API
+    - Offline-capable design
+
+PAYMENT INTEGRATION
+-------------------
+Ecocash Payment Details:
+  Number: 0781196541
+  Account Holder: Brian Chinyanga
+
+Payment Flow:
+1. User selects accommodation
+2. System calculates fee: (students × fee_per_head)
+3. User pays via Ecocash
+4. User pastes confirmation message
+5. Admin receives notification
+6. Admin approves payment
+7. User can access 3 landlord contacts
+8. System decrements remaining contacts
+
+API ENDPOINTS
+-------------
+Auth:
+  POST /api/auth/register/
+  POST /api/auth/login/
+  POST /api/auth/logout/
+  GET  /api/auth/current/
+
+Accommodations:
+  GET  /api/accommodations/
+  GET  /api/accommodations/{id}/
+  POST /api/accommodations/
+  POST /api/accommodations/{id}/access_contact/
+  GET  /api/accommodations/my_properties/
+
+Universities:
+  GET  /api/universities/
+
+Cities:
+  GET  /api/cities/
+
+Reviews:
+  GET  /api/reviews/
+  POST /api/reviews/
+
+Payments:
+  POST /api/payments/submit/
+  GET  /api/payments/status/
+  GET  /api/payments/payments/
+
+DEVELOPMENT NOTES
+-----------------
+
+Adding Sample Data:
+  python manage.py populate_data
+
+Creating Admin User:
+  python manage.py createsuperuser
+
+Running Migrations:
+  python manage.py makemigrations
+  python manage.py migrate
+
+Collecting Static Files:
+  python manage.py collectstatic
+
+CUSTOMIZATION
+-------------
+
+Colors:
+- Primary Black: #000000
+- Primary Yellow: #FFD700
+- Background: #F8F9FA
+
+To change payment details, edit:
+  payments/models.py (AdminFeePayment model)
+  templates/index.html (Payment modal)
+
+To add new universities/cities:
+  Use Django admin panel at /admin
+
+PRODUCTION DEPLOYMENT
+---------------------
+
+1. Change SECRET_KEY in offrez_backend/settings.py
+2. Set DEBUG = False
+3. Configure ALLOWED_HOSTS
+4. Use production database (PostgreSQL recommended)
+5. Configure static file serving
+6. Set up proper media file storage
+7. Configure HTTPS
+8. Set up proper email backend for notifications
+
+TROUBLESHOOTING
+---------------
+
+If migrations fail:
+  del db.sqlite3
+  python manage.py migrate
+
+If static files not loading:
+  python manage.py collectstatic --clear
+  python manage.py collectstatic
+
+If mobile app can't connect:
+  - Ensure Django server is running
+  - Check API_BASE in mobile_app/main.py
+  - For real device, change to your computer's IP
+
+SUPPORT
+-------
+Email: info@offrez.com
+Phone: 0781196541
+
+VERSION
+-------
+Version 1.0.0
+Built: December 2025

@@ -1,0 +1,1158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>offRez - Accommodation Platform</title>
+    
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --primary-black: #000000;
+            --primary-yellow: #FFD700;
+            --bg-light: #F8F9FA;
+            --text-dark: #212529;
+        }
+        
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: var(--bg-light);
+        }
+        
+        .logo {
+            font-size: 2rem;
+            font-weight: 700;
+        }
+        
+        .logo .off {
+            color: var(--primary-black);
+        }
+        
+        .logo .rez {
+            color: var(--primary-yellow);
+        }
+        
+        .navbar {
+            background-color: white;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        
+        .btn-primary {
+            background-color: var(--primary-yellow);
+            border-color: var(--primary-yellow);
+            color: var(--primary-black);
+            font-weight: 600;
+        }
+        
+        .btn-primary:hover {
+            background-color: #FFC700;
+            border-color: #FFC700;
+            color: var(--primary-black);
+        }
+        
+        .btn-dark {
+            background-color: var(--primary-black);
+            border-color: var(--primary-black);
+        }
+        
+        .service-card {
+            border: none;
+            border-radius: 15px;
+            overflow: hidden;
+            transition: transform 0.3s, box-shadow 0.3s;
+            cursor: pointer;
+            height: 200px;
+            position: relative;
+            background-size: cover;
+            background-position: center;
+        }
+        
+        .service-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+        }
+        
+        .service-card-overlay {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: linear-gradient(to top, rgba(0,0,0,0.8), transparent);
+            padding: 20px;
+        }
+        
+        .service-card-title {
+            color: white;
+            font-weight: 600;
+            font-size: 1.2rem;
+            margin: 0;
+        }
+        
+        .accommodation-card {
+            border: none;
+            border-radius: 15px;
+            overflow: hidden;
+            transition: transform 0.3s, box-shadow 0.3s;
+            height: 100%;
+        }
+        
+        .accommodation-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+        }
+        
+        .accommodation-card img {
+            height: 200px;
+            object-fit: cover;
+        }
+        
+        .filter-bar {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 10vh;
+            background: white;
+            box-shadow: 0 -2px 10px rgba(0,0,0,0.1);
+            z-index: 1000;
+            overflow-x: auto;
+            overflow-y: hidden;
+        }
+        
+        .filter-bar .btn {
+            margin: 0 5px;
+            white-space: nowrap;
+        }
+        
+        .rating-stars {
+            color: var(--primary-yellow);
+        }
+        
+        .modal-header {
+            background-color: var(--primary-black);
+            color: white;
+        }
+        
+        .page-content {
+            padding-bottom: 15vh;
+        }
+        
+        #app {
+            min-height: 100vh;
+        }
+        
+        .hidden {
+            display: none !important;
+        }
+    </style>
+</head>
+<body>
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg navbar-light sticky-top">
+        <div class="container">
+            <a class="navbar-brand logo" href="#" onclick="showHome()">
+                <span class="off">off</span><span class="rez">Rez</span>
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="#" onclick="showAbout()">About Us</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#" onclick="showContact()">Contact</a>
+                    </li>
+                    <li class="nav-item" id="nav-dashboard" style="display:none;">
+                        <a class="nav-link" href="#" onclick="showDashboard()">Dashboard</a>
+                    </li>
+                    <li class="nav-item" id="nav-profile" style="display:none;">
+                        <a class="nav-link" href="#" onclick="showProfile()">Profile</a>
+                    </li>
+                    <li class="nav-item" id="nav-login">
+                        <a class="nav-link" href="#" onclick="showLogin()">Login</a>
+                    </li>
+                    <li class="nav-item" id="nav-signup">
+                        <a class="nav-link btn btn-primary ms-2 text-white" href="#" onclick="showSignup()">Sign Up</a>
+                    </li>
+                    <li class="nav-item" id="nav-logout" style="display:none;">
+                        <a class="nav-link btn btn-dark ms-2 text-white" href="#" onclick="logout()">Logout</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- App Container -->
+    <div id="app"></div>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <script>
+        const API_BASE = '/api';
+        let currentUser = null;
+        let currentUniversity = null;
+        let currentCity = null;
+        
+        // Check if user is logged in on page load
+        window.onload = function() {
+            checkAuth();
+            showHome();
+        };
+        
+        function checkAuth() {
+            fetch(`${API_BASE}/auth/current/`, {
+                credentials: 'include'
+            })
+            .then(response => {
+                if (response.ok) {
+                    return response.json();
+                }
+                throw new Error('Not authenticated');
+            })
+            .then(data => {
+                currentUser = data;
+                updateNavbar(true);
+            })
+            .catch(error => {
+                currentUser = null;
+                updateNavbar(false);
+            });
+        }
+        
+        function updateNavbar(isLoggedIn) {
+            if (isLoggedIn) {
+                document.getElementById('nav-login').style.display = 'none';
+                document.getElementById('nav-signup').style.display = 'none';
+                document.getElementById('nav-dashboard').style.display = 'block';
+                document.getElementById('nav-profile').style.display = 'block';
+                document.getElementById('nav-logout').style.display = 'block';
+            } else {
+                document.getElementById('nav-login').style.display = 'block';
+                document.getElementById('nav-signup').style.display = 'block';
+                document.getElementById('nav-dashboard').style.display = 'none';
+                document.getElementById('nav-profile').style.display = 'none';
+                document.getElementById('nav-logout').style.display = 'none';
+            }
+        }
+        
+        function logout() {
+            fetch(`${API_BASE}/auth/logout/`, {
+                method: 'POST',
+                credentials: 'include',
+                headers: {
+                    'Content-Type': 'application/json',
+                    'X-CSRFToken': getCookie('csrftoken')
+                }
+            })
+            .then(() => {
+                currentUser = null;
+                updateNavbar(false);
+                showHome();
+                alert('Logged out successfully');
+            });
+        }
+        
+        function getCookie(name) {
+            let cookieValue = null;
+            if (document.cookie && document.cookie !== '') {
+                const cookies = document.cookie.split(';');
+                for (let i = 0; i < cookies.length; i++) {
+                    const cookie = cookies[i].trim();
+                    if (cookie.substring(0, name.length + 1) === (name + '=')) {
+                        cookieValue = decodeURIComponent(cookie.substring(name.length + 1));
+                        break;
+                    }
+                }
+            }
+            return cookieValue;
+        }
+        
+        function showHome() {
+            const app = document.getElementById('app');
+            app.innerHTML = `
+                <div class="container mt-5 page-content">
+                    <div class="text-center mb-5">
+                        <h1 class="display-4"><span class="off" style="color: black;">off</span><span class="rez" style="color: #FFD700;">Rez</span></h1>
+                        <p class="lead">Find Your Perfect Accommodation</p>
+                    </div>
+                    
+                    <div class="row g-4">
+                        <div class="col-md-6 col-lg-4">
+                            <div class="service-card" style="background-image: url('https://images.unsplash.com/photo-1523217582562-09d0def993a6?w=800');" onclick="showStudentAccommodation()">
+                                <div class="service-card-overlay">
+                                    <h3 class="service-card-title"><i class="bi bi-mortarboard-fill"></i> Student Accommodation</h3>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-6 col-lg-4">
+                            <div class="service-card" style="background-image: url('https://images.unsplash.com/photo-1560448204-e02f11c3d0e2?w=800');" onclick="showLongTermAccommodation()">
+                                <div class="service-card-overlay">
+                                    <h3 class="service-card-title"><i class="bi bi-house-fill"></i> Long-term Accommodation</h3>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-6 col-lg-4">
+                            <div class="service-card" style="background-image: url('https://images.unsplash.com/photo-1566073771259-6a8506099945?w=800');" onclick="showShortTermAccommodation()">
+                                <div class="service-card-overlay">
+                                    <h3 class="service-card-title"><i class="bi bi-calendar-week-fill"></i> Short-term Accommodation</h3>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-6 col-lg-4">
+                            <div class="service-card" style="background-image: url('https://images.unsplash.com/photo-1560518883-ce09059eeffa?w=800');" onclick="showRealEstate()">
+                                <div class="service-card-overlay">
+                                    <h3 class="service-card-title"><i class="bi bi-building-fill"></i> Real Estate</h3>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-6 col-lg-4">
+                            <div class="service-card" style="background-image: url('https://images.unsplash.com/photo-1602343168117-bb8ffe3e2e9f?w=800');" onclick="showResorts()">
+                                <div class="service-card-overlay">
+                                    <h3 class="service-card-title"><i class="bi bi-umbrella-fill"></i> Resorts</h3>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-6 col-lg-4">
+                            <div class="service-card" style="background-image: url('https://images.unsplash.com/photo-1528698827591-e19ccd7bc23d?w=800');" onclick="showShopsToRent()">
+                                <div class="service-card-overlay">
+                                    <h3 class="service-card-title"><i class="bi bi-shop-window"></i> Shops to Rent</h3>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+        
+        function showStudentAccommodation() {
+            fetch(`${API_BASE}/universities/`)
+                .then(response => response.json())
+                .then(data => {
+                    const app = document.getElementById('app');
+                    app.innerHTML = `
+                        <div class="container mt-5 page-content">
+                            <button class="btn btn-outline-dark mb-4" onclick="showHome()">
+                                <i class="bi bi-arrow-left"></i> Back
+                            </button>
+                            <h2 class="mb-4">Select University</h2>
+                            <div class="row g-4">
+                                ${data.results ? data.results.map(uni => `
+                                    <div class="col-md-6 col-lg-4">
+                                        <div class="card accommodation-card" onclick="showUniversityAccommodations(${uni.id}, '${uni.name}')">
+                                            <div class="card-body">
+                                                <h5 class="card-title">${uni.name}</h5>
+                                                <p class="card-text">
+                                                    <i class="bi bi-geo-alt-fill"></i> ${uni.city}<br>
+                                                    <small class="text-muted">Admin Fee: $${uni.admin_fee_per_head} per student</small>
+                                                </p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                `).join('') : '<p>No universities found</p>'}
+                            </div>
+                        </div>
+                    `;
+                });
+        }
+        
+        function showUniversityAccommodations(universityId, universityName) {
+            currentUniversity = universityId;
+            loadAccommodations('student', `university=${universityId}`, universityName);
+        }
+        
+        function showLongTermAccommodation() {
+            fetch(`${API_BASE}/cities/`)
+                .then(response => response.json())
+                .then(data => {
+                    const app = document.getElementById('app');
+                    app.innerHTML = `
+                        <div class="container mt-5 page-content">
+                            <button class="btn btn-outline-dark mb-4" onclick="showHome()">
+                                <i class="bi bi-arrow-left"></i> Back
+                            </button>
+                            <h2 class="mb-4">Select City</h2>
+                            <div class="row g-4">
+                                ${data.results ? data.results.map(city => `
+                                    <div class="col-md-6 col-lg-4">
+                                        <div class="card accommodation-card" onclick="showCityAccommodations(${city.id}, '${city.name}', 'long_term')">
+                                            <div class="card-body">
+                                                <h5 class="card-title">${city.name}</h5>
+                                                <p class="card-text">
+                                                    <i class="bi bi-geo-alt-fill"></i> ${city.country}
+                                                </p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                `).join('') : '<p>No cities found</p>'}
+                            </div>
+                        </div>
+                    `;
+                });
+        }
+        
+        function showCityAccommodations(cityId, cityName, type) {
+            currentCity = cityId;
+            loadAccommodations(type, `city=${cityId}`, cityName);
+        }
+        
+        function showShortTermAccommodation() {
+            fetch(`${API_BASE}/cities/`)
+                .then(response => response.json())
+                .then(data => {
+                    const app = document.getElementById('app');
+                    app.innerHTML = `
+                        <div class="container mt-5 page-content">
+                            <button class="btn btn-outline-dark mb-4" onclick="showHome()">
+                                <i class="bi bi-arrow-left"></i> Back
+                            </button>
+                            <h2 class="mb-4">Select City - Short-term Stay</h2>
+                            <div class="row g-4">
+                                ${data.results ? data.results.map(city => `
+                                    <div class="col-md-6 col-lg-4">
+                                        <div class="card accommodation-card" onclick="showCityAccommodations(${city.id}, '${city.name}', 'short_term')">
+                                            <div class="card-body">
+                                                <h5 class="card-title">${city.name}</h5>
+                                                <p class="card-text">
+                                                    <i class="bi bi-geo-alt-fill"></i> ${city.country}
+                                                </p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                `).join('') : '<p>No cities found</p>'}
+                            </div>
+                        </div>
+                    `;
+                });
+        }
+        
+        function showRealEstate() {
+            loadAccommodations('real_estate', '', 'Real Estate');
+        }
+        
+        function showResorts() {
+            loadAccommodations('resort', '', 'Resorts');
+        }
+        
+        function showShopsToRent() {
+            loadAccommodations('shop', '', 'Shops to Rent');
+        }
+        
+        function loadAccommodations(type, extraParams, title) {
+            const searchParam = document.getElementById('searchInput') ? document.getElementById('searchInput').value : '';
+            let url = `${API_BASE}/accommodations/?type=${type}&${extraParams}`;
+            if (searchParam) url += `&search=${searchParam}`;
+            
+            fetch(url)
+                .then(response => response.json())
+                .then(data => {
+                    const app = document.getElementById('app');
+                    app.innerHTML = `
+                        <div class="container mt-5 page-content">
+                            <button class="btn btn-outline-dark mb-4" onclick="showHome()">
+                                <i class="bi bi-arrow-left"></i> Back
+                            </button>
+                            <h2 class="mb-4">${title}</h2>
+                            
+                            <div class="mb-4">
+                                <div class="input-group">
+                                    <input type="text" class="form-control" id="searchInput" placeholder="Search accommodations..." value="${searchParam}">
+                                    <button class="btn btn-primary" onclick="loadAccommodations('${type}', '${extraParams}', '${title}')">
+                                        <i class="bi bi-search"></i> Search
+                                    </button>
+                                </div>
+                            </div>
+                            
+                            <div class="row g-4" id="accommodationsList">
+                                ${data.results && data.results.length > 0 ? data.results.map(acc => `
+                                    <div class="col-md-6 col-lg-4">
+                                        <div class="card accommodation-card" onclick="showAccommodationDetail(${acc.id})">
+                                            <img src="${acc.images && acc.images.length > 0 ? acc.images[0].image : 'https://via.placeholder.com/400x200'}" class="card-img-top" alt="${acc.title}">
+                                            <div class="card-body">
+                                                <h5 class="card-title">${acc.title}</h5>
+                                                <p class="card-text">
+                                                    <span class="text-warning">${'★'.repeat(Math.round(acc.average_rating))}${'☆'.repeat(5-Math.round(acc.average_rating))}</span>
+                                                    (${acc.reviews_count} reviews)<br>
+                                                    <strong>$${acc.price}</strong> / month<br>
+                                                    ${acc.distance_to_campus ? `<i class="bi bi-geo-alt"></i> ${acc.distance_to_campus}km to campus` : ''}
+                                                </p>
+                                                <span class="badge bg-primary">${acc.gender_type}</span>
+                                                <span class="badge bg-secondary">${acc.room_type}</span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                `).join('') : '<div class="col-12"><p class="text-center">No accommodations found</p></div>'}
+                            </div>
+                        </div>
+                        
+                        ${type === 'student' ? `
+                        <div class="filter-bar d-flex align-items-center px-3">
+                            <div class="d-flex gap-2 flex-nowrap">
+                                <button class="btn btn-sm btn-outline-primary" onclick="filterAccommodations('${type}', '${extraParams}', '${title}', 'boys')">Boys Only</button>
+                                <button class="btn btn-sm btn-outline-primary" onclick="filterAccommodations('${type}', '${extraParams}', '${title}', 'girls')">Girls Only</button>
+                                <button class="btn btn-sm btn-outline-primary" onclick="filterAccommodations('${type}', '${extraParams}', '${title}', 'all')">All</button>
+                                <button class="btn btn-sm btn-outline-primary" onclick="filterAccommodations('${type}', '${extraParams}', '${title}', 'mixed')">Mixed Gender</button>
+                                <button class="btn btn-sm btn-outline-secondary" onclick="filterByRoomType('${type}', '${extraParams}', '${title}', 'single')">Single Room</button>
+                                <button class="btn btn-sm btn-outline-secondary" onclick="filterByRoomType('${type}', '${extraParams}', '${title}', 'sharing2')">2 Sharing</button>
+                                <button class="btn btn-sm btn-outline-info" onclick="filterByOvernight('${type}', '${extraParams}', '${title}')">Overnight</button>
+                            </div>
+                        </div>
+                        ` : ''}
+                    `;
+                });
+        }
+        
+        function filterAccommodations(type, extraParams, title, gender) {
+            loadAccommodations(type, `${extraParams}&gender=${gender}`, title);
+        }
+        
+        function filterByRoomType(type, extraParams, title, roomType) {
+            loadAccommodations(type, `${extraParams}&room_type=${roomType}`, title);
+        }
+        
+        function filterByOvernight(type, extraParams, title) {
+            loadAccommodations(type, `${extraParams}&overnight=true`, title);
+        }
+        
+        function showAccommodationDetail(accommodationId) {
+            fetch(`${API_BASE}/accommodations/${accommodationId}/`)
+                .then(response => response.json())
+                .then(acc => {
+                    const app = document.getElementById('app');
+                    app.innerHTML = `
+                        <div class="container mt-5 page-content">
+                            <button class="btn btn-outline-dark mb-4" onclick="history.back()">
+                                <i class="bi bi-arrow-left"></i> Back
+                            </button>
+                            
+                            <div class="row">
+                                <div class="col-lg-8">
+                                    <div id="carouselImages" class="carousel slide mb-4" data-bs-ride="carousel">
+                                        <div class="carousel-inner">
+                                            ${acc.images && acc.images.length > 0 ? acc.images.map((img, index) => `
+                                                <div class="carousel-item ${index === 0 ? 'active' : ''}">
+                                                    <img src="${img.image}" class="d-block w-100" style="height: 400px; object-fit: cover;" alt="Image ${index + 1}">
+                                                </div>
+                                            `).join('') : '<div class="carousel-item active"><img src="https://via.placeholder.com/800x400" class="d-block w-100" alt="No image"></div>'}
+                                        </div>
+                                        ${acc.images && acc.images.length > 1 ? `
+                                        <button class="carousel-control-prev" type="button" data-bs-target="#carouselImages" data-bs-slide="prev">
+                                            <span class="carousel-control-prev-icon"></span>
+                                        </button>
+                                        <button class="carousel-control-next" type="button" data-bs-target="#carouselImages" data-bs-slide="next">
+                                            <span class="carousel-control-next-icon"></span>
+                                        </button>
+                                        ` : ''}
+                                    </div>
+                                    
+                                    <h2>${acc.title}</h2>
+                                    <div class="mb-3">
+                                        <span class="rating-stars">${'★'.repeat(Math.round(acc.average_rating))}${'☆'.repeat(5-Math.round(acc.average_rating))}</span>
+                                        <span>(${acc.reviews ? acc.reviews.length : 0} reviews)</span>
+                                    </div>
+                                    
+                                    <h3 class="text-primary">$${acc.price} / month</h3>
+                                    
+                                    <p>${acc.description}</p>
+                                    
+                                    ${acc.distance_to_campus ? `<p><i class="bi bi-geo-alt-fill"></i> <strong>Distance to campus:</strong> ${acc.distance_to_campus}km</p>` : ''}
+                                    
+                                    <div class="mb-3">
+                                        <span class="badge bg-primary">${acc.gender_type}</span>
+                                        <span class="badge bg-secondary">${acc.room_type}</span>
+                                        ${acc.overnight_allowed ? '<span class="badge bg-success">Overnight Allowed</span>' : ''}
+                                        <span class="badge bg-info">${acc.available_spaces} spaces available</span>
+                                    </div>
+                                    
+                                    ${acc.amenities && acc.amenities.length > 0 ? `
+                                    <h4>Amenities</h4>
+                                    <ul>
+                                        ${acc.amenities.map(amenity => `<li>${amenity}</li>`).join('')}
+                                    </ul>
+                                    ` : ''}
+                                    
+                                    <button class="btn btn-primary btn-lg w-100 mb-4" onclick="contactLandlord(${acc.id}, ${acc.university ? acc.university : 'null'})">
+                                        <i class="bi bi-telephone-fill"></i> Contact Landlord
+                                    </button>
+                                    
+                                    <div class="mb-4">
+                                        <h4>Map Location</h4>
+                                        <p class="text-muted">Exact location available after admin fee payment</p>
+                                        <div style="height: 300px; background: #e9ecef; border-radius: 10px; display: flex; align-items: center; justify-content: center;">
+                                            <p><i class="bi bi-map"></i> Map Preview</p>
+                                        </div>
+                                    </div>
+                                    
+                                    <h4>Reviews</h4>
+                                    ${currentUser ? `
+                                    <div class="card mb-3">
+                                        <div class="card-body">
+                                            <h5>Add Your Review</h5>
+                                            <form onsubmit="submitReview(event, ${acc.id})">
+                                                <div class="mb-3">
+                                                    <label class="form-label">Rating</label>
+                                                    <select class="form-select" id="rating" required>
+                                                        <option value="5">5 Stars - Excellent</option>
+                                                        <option value="4">4 Stars - Good</option>
+                                                        <option value="3">3 Stars - Average</option>
+                                                        <option value="2">2 Stars - Poor</option>
+                                                        <option value="1">1 Star - Terrible</option>
+                                                    </select>
+                                                </div>
+                                                <div class="mb-3">
+                                                    <label class="form-label">Comment</label>
+                                                    <textarea class="form-control" id="comment" rows="3" required></textarea>
+                                                </div>
+                                                <button type="submit" class="btn btn-primary">Submit Review</button>
+                                            </form>
+                                        </div>
+                                    </div>
+                                    ` : '<p class="text-muted">Please login to add a review</p>'}
+                                    
+                                    <div id="reviewsList">
+                                        ${acc.reviews && acc.reviews.length > 0 ? acc.reviews.map(review => `
+                                            <div class="card mb-2">
+                                                <div class="card-body">
+                                                    <div class="d-flex justify-content-between">
+                                                        <h6>${review.username}</h6>
+                                                        <span class="rating-stars">${'★'.repeat(review.rating)}${'☆'.repeat(5-review.rating)}</span>
+                                                    </div>
+                                                    <p class="mb-0">${review.comment}</p>
+                                                    <small class="text-muted">${new Date(review.created_at).toLocaleDateString()}</small>
+                                                </div>
+                                            </div>
+                                        `).join('') : '<p>No reviews yet. Be the first to review!</p>'}
+                                    </div>
+                                </div>
+                                
+                                <div class="col-lg-4">
+                                    <div class="card sticky-top" style="top: 100px;">
+                                        <div class="card-body">
+                                            <h5>Property Information</h5>
+                                            <hr>
+                                            <p><strong>Address:</strong><br>${acc.address}</p>
+                                            <p><strong>Landlord:</strong> ${acc.landlord_username}</p>
+                                            <p><strong>Available Spaces:</strong> ${acc.available_spaces}</p>
+                                            ${acc.contact_details ? `
+                                            <hr>
+                                            <h6 class="text-success"><i class="bi bi-check-circle-fill"></i> Contact Details Unlocked</h6>
+                                            <p><strong>House Number:</strong> ${acc.contact_details.house_number}</p>
+                                            <p><strong>Landlord Phone:</strong> ${acc.contact_details.landlord_phone}</p>
+                                            ${acc.contact_details.caretaker_phone ? `<p><strong>Caretaker Phone:</strong> ${acc.contact_details.caretaker_phone}</p>` : ''}
+                                            ` : '<p class="text-muted"><i class="bi bi-lock-fill"></i> Contact details available after admin fee payment</p>'}
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    `;
+                });
+        }
+        
+        function contactLandlord(accommodationId, universityId) {
+            if (!currentUser) {
+                alert('Please login to contact landlord');
+                showLogin();
+                return;
+            }
+            
+            // Check payment status
+            fetch(`${API_BASE}/payments/status/`, { credentials: 'include' })
+                .then(response => response.json())
+                .then(status => {
+                    if (status.admin_fee_paid && status.remaining_contacts > 0 && status.university_id == universityId) {
+                        // Access contact details
+                        fetch(`${API_BASE}/accommodations/${accommodationId}/access_contact/`, {
+                            method: 'POST',
+                            credentials: 'include',
+                            headers: {
+                                'Content-Type': 'application/json',
+                                'X-CSRFToken': getCookie('csrftoken')
+                            }
+                        })
+                        .then(response => response.json())
+                        .then(data => {
+                            if (data.house_number) {
+                                alert(`Contact Details:\nHouse: ${data.house_number}\nLandlord: ${data.landlord_phone}\n${data.caretaker_phone ? 'Caretaker: ' + data.caretaker_phone : ''}\n\nRemaining contacts: ${data.remaining_contacts}`);
+                                showAccommodationDetail(accommodationId); // Refresh
+                            } else {
+                                showPaymentModal(universityId);
+                            }
+                        });
+                    } else {
+                        showPaymentModal(universityId);
+                    }
+                });
+        }
+        
+        function showPaymentModal(universityId) {
+            if (!universityId) {
+                alert('This property does not require admin fee payment');
+                return;
+            }
+            
+            fetch(`${API_BASE}/universities/${universityId}/`)
+                .then(response => response.json())
+                .then(university => {
+                    const modalHtml = `
+                        <div class="modal fade" id="paymentModal" tabindex="-1">
+                            <div class="modal-dialog">
+                                <div class="modal-content">
+                                    <div class="modal-header">
+                                        <h5 class="modal-title">Admin Fee Payment</h5>
+                                        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+                                    </div>
+                                    <div class="modal-body">
+                                        <p>To access landlord contact details, you need to pay the admin fee.</p>
+                                        <p><strong>University:</strong> ${university.name}</p>
+                                        <p><strong>Fee per student:</strong> $${university.admin_fee_per_head}</p>
+                                        <p><small class="text-muted">Valid for 3 accommodation contacts</small></p>
+                                        
+                                        <form onsubmit="processPayment(event, ${universityId}, ${university.admin_fee_per_head})">
+                                            <div class="mb-3">
+                                                <label class="form-label">Number of Students</label>
+                                                <input type="number" class="form-control" id="numStudents" value="1" min="1" required onchange="updateTotal(${university.admin_fee_per_head})">
+                                            </div>
+                                            <div class="mb-3">
+                                                <h5>Total: $<span id="totalAmount">${university.admin_fee_per_head}</span></h5>
+                                            </div>
+                                            <div class="alert alert-info">
+                                                <strong>Payment Instructions:</strong><br>
+                                                Send payment to Ecocash Number: <strong>0781196541</strong><br>
+                                                Account Holder: <strong>Brian Chinyanga</strong>
+                                            </div>
+                                            <div class="mb-3">
+                                                <label class="form-label">Paste Payment Confirmation Message</label>
+                                                <textarea class="form-control" id="paymentConfirmation" rows="3" required placeholder="Paste your Ecocash confirmation message here..."></textarea>
+                                            </div>
+                                            <button type="submit" class="btn btn-primary w-100">Submit Payment Confirmation</button>
+                                        </form>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    `;
+                    
+                    const tempDiv = document.createElement('div');
+                    tempDiv.innerHTML = modalHtml;
+                    document.body.appendChild(tempDiv);
+                    
+                    const modal = new bootstrap.Modal(document.getElementById('paymentModal'));
+                    modal.show();
+                });
+        }
+        
+        function updateTotal(feePerHead) {
+            const numStudents = document.getElementById('numStudents').value;
+            const total = numStudents * feePerHead;
+            document.getElementById('totalAmount').textContent = total;
+        }
+        
+        function processPayment(event, universityId, feePerHead) {
+            event.preventDefault();
+            
+            const numStudents = document.getElementById('numStudents').value;
+            const paymentConfirmation = document.getElementById('paymentConfirmation').value;
+            
+            fetch(`${API_BASE}/payments/submit/`, {
+                method: 'POST',
+                credentials: 'include',
+                headers: {
+                    'Content-Type': 'application/json',
+                    'X-CSRFToken': getCookie('csrftoken')
+                },
+                body: JSON.stringify({
+                    university_id: universityId,
+                    number_of_students: numStudents,
+                    payment_confirmation: paymentConfirmation
+                })
+            })
+            .then(response => response.json())
+            .then(data => {
+                alert(data.message || 'Payment confirmation submitted! Awaiting admin approval.');
+                bootstrap.Modal.getInstance(document.getElementById('paymentModal')).hide();
+                document.querySelector('#paymentModal').closest('div').remove();
+            })
+            .catch(error => {
+                alert('Error submitting payment confirmation');
+            });
+        }
+        
+        function submitReview(event, accommodationId) {
+            event.preventDefault();
+            
+            const rating = document.getElementById('rating').value;
+            const comment = document.getElementById('comment').value;
+            
+            fetch(`${API_BASE}/reviews/`, {
+                method: 'POST',
+                credentials: 'include',
+                headers: {
+                    'Content-Type': 'application/json',
+                    'X-CSRFToken': getCookie('csrftoken')
+                },
+                body: JSON.stringify({
+                    accommodation: accommodationId,
+                    rating: rating,
+                    comment: comment
+                })
+            })
+            .then(response => response.json())
+            .then(data => {
+                alert('Review submitted successfully!');
+                showAccommodationDetail(accommodationId); // Refresh page
+            })
+            .catch(error => {
+                alert('Error submitting review. You may have already reviewed this property.');
+            });
+        }
+        
+        function showLogin() {
+            const app = document.getElementById('app');
+            app.innerHTML = `
+                <div class="container mt-5">
+                    <div class="row justify-content-center">
+                        <div class="col-md-6">
+                            <div class="card">
+                                <div class="card-body">
+                                    <h2 class="text-center mb-4">Login</h2>
+                                    <form onsubmit="login(event)">
+                                        <div class="mb-3">
+                                            <label class="form-label">Username</label>
+                                            <input type="text" class="form-control" id="username" required>
+                                        </div>
+                                        <div class="mb-3">
+                                            <label class="form-label">Password</label>
+                                            <input type="password" class="form-control" id="password" required>
+                                        </div>
+                                        <button type="submit" class="btn btn-primary w-100">Login</button>
+                                    </form>
+                                    <p class="text-center mt-3">Don't have an account? <a href="#" onclick="showSignup()">Sign up</a></p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+        
+        function login(event) {
+            event.preventDefault();
+            
+            const username = document.getElementById('username').value;
+            const password = document.getElementById('password').value;
+            
+            fetch(`${API_BASE}/auth/login/`, {
+                method: 'POST',
+                credentials: 'include',
+                headers: {
+                    'Content-Type': 'application/json',
+                    'X-CSRFToken': getCookie('csrftoken')
+                },
+                body: JSON.stringify({ username, password })
+            })
+            .then(response => response.json())
+            .then(data => {
+                if (data.user) {
+                    currentUser = data.user;
+                    updateNavbar(true);
+                    showHome();
+                    alert('Login successful!');
+                } else {
+                    alert(data.error || 'Login failed');
+                }
+            });
+        }
+        
+        function showSignup() {
+            const app = document.getElementById('app');
+            app.innerHTML = `
+                <div class="container mt-5">
+                    <div class="row justify-content-center">
+                        <div class="col-md-6">
+                            <div class="card">
+                                <div class="card-body">
+                                    <h2 class="text-center mb-4">Sign Up</h2>
+                                    <form onsubmit="signup(event)">
+                                        <div class="mb-3">
+                                            <label class="form-label">User Type</label>
+                                            <select class="form-select" id="userType" required>
+                                                <option value="general">General User</option>
+                                                <option value="landlord">Landlord</option>
+                                            </select>
+                                        </div>
+                                        <div class="mb-3">
+                                            <label class="form-label">Username</label>
+                                            <input type="text" class="form-control" id="username" required>
+                                        </div>
+                                        <div class="mb-3">
+                                            <label class="form-label">Email</label>
+                                            <input type="email" class="form-control" id="email" required>
+                                        </div>
+                                        <div class="mb-3">
+                                            <label class="form-label">Phone Number</label>
+                                            <input type="tel" class="form-control" id="phone" required>
+                                        </div>
+                                        <div class="mb-3">
+                                            <label class="form-label">Password</label>
+                                            <input type="password" class="form-control" id="password" required>
+                                        </div>
+                                        <button type="submit" class="btn btn-primary w-100">Sign Up</button>
+                                    </form>
+                                    <p class="text-center mt-3">Already have an account? <a href="#" onclick="showLogin()">Login</a></p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+        
+        function signup(event) {
+            event.preventDefault();
+            
+            const data = {
+                user_type: document.getElementById('userType').value,
+                username: document.getElementById('username').value,
+                email: document.getElementById('email').value,
+                phone_number: document.getElementById('phone').value,
+                password: document.getElementById('password').value
+            };
+            
+            fetch(`${API_BASE}/auth/register/`, {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                    'X-CSRFToken': getCookie('csrftoken')
+                },
+                body: JSON.stringify(data)
+            })
+            .then(response => response.json())
+            .then(data => {
+                if (data.user) {
+                    alert('Registration successful! Please login.');
+                    showLogin();
+                } else {
+                    alert('Registration failed: ' + JSON.stringify(data));
+                }
+            });
+        }
+        
+        function showDashboard() {
+            if (!currentUser) {
+                showLogin();
+                return;
+            }
+            
+            if (currentUser.user_type === 'landlord') {
+                showLandlordDashboard();
+            } else {
+                showUserDashboard();
+            }
+        }
+        
+        function showLandlordDashboard() {
+            fetch(`${API_BASE}/accommodations/my_properties/`, { credentials: 'include' })
+                .then(response => response.json())
+                .then(properties => {
+                    const app = document.getElementById('app');
+                    app.innerHTML = `
+                        <div class="container mt-5 page-content">
+                            <h2 class="mb-4">Landlord Dashboard</h2>
+                            
+                            <button class="btn btn-primary mb-4" onclick="showAddProperty()">
+                                <i class="bi bi-plus-circle"></i> Add New Property
+                            </button>
+                            
+                            <h4>My Properties</h4>
+                            <div class="row g-4">
+                                ${properties.length > 0 ? properties.map(prop => `
+                                    <div class="col-md-6 col-lg-4">
+                                        <div class="card accommodation-card">
+                                            <img src="${prop.images && prop.images.length > 0 ? prop.images[0].image : 'https://via.placeholder.com/400x200'}" class="card-img-top" alt="${prop.title}">
+                                            <div class="card-body">
+                                                <h5 class="card-title">${prop.title}</h5>
+                                                <p class="card-text">
+                                                    <strong>$${prop.price}</strong> / month<br>
+                                                    <span class="badge ${prop.is_approved ? 'bg-success' : 'bg-warning'}">
+                                                        ${prop.is_approved ? 'Approved' : 'Pending Approval'}
+                                                    </span>
+                                                </p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                `).join('') : '<p>No properties yet. Add your first property!</p>'}
+                            </div>
+                        </div>
+                    `;
+                });
+        }
+        
+        function showAddProperty() {
+            // This would open a form to add a new property
+            alert('Add property form - to be implemented with image upload');
+        }
+        
+        function showUserDashboard() {
+            const app = document.getElementById('app');
+            app.innerHTML = `
+                <div class="container mt-5 page-content">
+                    <h2 class="mb-4">User Dashboard</h2>
+                    
+                    <div class="card mb-4">
+                        <div class="card-body">
+                            <h5>Admin Fee Status</h5>
+                            <div id="paymentStatus">Loading...</div>
+                        </div>
+                    </div>
+                    
+                    <div class="card">
+                        <div class="card-body">
+                            <h5>My Payment History</h5>
+                            <div id="paymentHistory">Loading...</div>
+                        </div>
+                    </div>
+                </div>
+            `;
+            
+            // Load payment status
+            fetch(`${API_BASE}/payments/status/`, { credentials: 'include' })
+                .then(response => response.json())
+                .then(status => {
+                    document.getElementById('paymentStatus').innerHTML = `
+                        <p><strong>Status:</strong> ${status.admin_fee_paid ? '<span class="text-success">Paid</span>' : '<span class="text-danger">Not Paid</span>'}</p>
+                        ${status.university ? `<p><strong>University:</strong> ${status.university}</p>` : ''}
+                        ${status.admin_fee_paid ? `<p><strong>Remaining Contacts:</strong> ${status.remaining_contacts}</p>` : ''}
+                    `;
+                });
+            
+            // Load payment history
+            fetch(`${API_BASE}/payments/payments/`, { credentials: 'include' })
+                .then(response => response.json())
+                .then(data => {
+                    if (data.results && data.results.length > 0) {
+                        document.getElementById('paymentHistory').innerHTML = `
+                            <table class="table">
+                                <thead>
+                                    <tr>
+                                        <th>Date</th>
+                                        <th>University</th>
+                                        <th>Amount</th>
+                                        <th>Status</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    ${data.results.map(payment => `
+                                        <tr>
+                                            <td>${new Date(payment.created_at).toLocaleDateString()}</td>
+                                            <td>${payment.university_name}</td>
+                                            <td>$${payment.amount}</td>
+                                            <td>
+                                                <span class="badge bg-${payment.status === 'approved' ? 'success' : payment.status === 'rejected' ? 'danger' : 'warning'}">
+                                                    ${payment.status}
+                                                </span>
+                                            </td>
+                                        </tr>
+                                    `).join('')}
+                                </tbody>
+                            </table>
+                        `;
+                    } else {
+                        document.getElementById('paymentHistory').innerHTML = '<p>No payment history</p>';
+                    }
+                });
+        }
+        
+        function showProfile() {
+            if (!currentUser) {
+                showLogin();
+                return;
+            }
+            
+            const app = document.getElementById('app');
+            app.innerHTML = `
+                <div class="container mt-5 page-content">
+                    <div class="row justify-content-center">
+                        <div class="col-md-8">
+                            <div class="card">
+                                <div class="card-body">
+                                    <h2 class="mb-4">My Profile</h2>
+                                    <p><strong>Username:</strong> ${currentUser.username}</p>
+                                    <p><strong>Email:</strong> ${currentUser.email}</p>
+                                    <p><strong>User Type:</strong> ${currentUser.user_type}</p>
+                                    <p><strong>Phone:</strong> ${currentUser.phone_number}</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+        
+        function showAbout() {
+            const app = document.getElementById('app');
+            app.innerHTML = `
+                <div class="container mt-5 page-content">
+                    <div class="row justify-content-center">
+                        <div class="col-md-8">
+                            <h2 class="mb-4">About offRez</h2>
+                            <p>offRez is your premier accommodation platform connecting students, renters, and property owners.</p>
+                            <p>We provide a comprehensive solution for finding:</p>
+                            <ul>
+                                <li>Student Accommodation</li>
+                                <li>Long-term Rentals</li>
+                                <li>Short-term Stays</li>
+                                <li>Real Estate</li>
+                                <li>Resorts</li>
+                                <li>Commercial Spaces</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+        
+        function showContact() {
+            const app = document.getElementById('app');
+            app.innerHTML = `
+                <div class="container mt-5 page-content">
+                    <div class="row justify-content-center">
+                        <div class="col-md-8">
+                            <h2 class="mb-4">Contact Us</h2>
+                            <div class="card">
+                                <div class="card-body">
+                                    <p><strong>Email:</strong> info@offrez.com</p>
+                                    <p><strong>Phone:</strong> 0781196541</p>
+                                    <p><strong>Address:</strong> Zimbabwe</p>
+                                    
+                                    <h5 class="mt-4">Send us a message</h5>
+                                    <form>
+                                        <div class="mb-3">
+                                            <input type="text" class="form-control" placeholder="Your Name" required>
+                                        </div>
+                                        <div class="mb-3">
+                                            <input type="email" class="form-control" placeholder="Your Email" required>
+                                        </div>
+                                        <div class="mb-3">
+                                            <textarea class="form-control" rows="4" placeholder="Your Message" required></textarea>
+                                        </div>
+                                        <button type="submit" class="btn btn-primary">Send Message</button>
+                                    </form>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+    </script>
+</body>
+</html>

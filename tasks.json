@@ -1,0 +1,32 @@
+[
+  {
+    "id": "1",
+    "content": "Setup Django backend (models, admin, API endpoints)",
+    "status": "completed"
+  },
+  {
+    "id": "2",
+    "content": "Create responsive web frontend (HTML/Bootstrap/JS)",
+    "status": "completed"
+  },
+  {
+    "id": "3",
+    "content": "Build Kivy mobile application",
+    "status": "completed"
+  },
+  {
+    "id": "4",
+    "content": "Implement payment and admin fee system",
+    "status": "completed"
+  },
+  {
+    "id": "5",
+    "content": "Setup authentication and user roles",
+    "status": "completed"
+  },
+  {
+    "id": "6",
+    "content": "Create startup scripts and documentation",
+    "status": "completed"
+  }
+]

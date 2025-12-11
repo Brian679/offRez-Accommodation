@@ -1,0 +1,399 @@
+═══════════════════════════════════════════════════════════════
+               offRez Mobile App - User Guide
+               Updated Design Matching Web App
+═══════════════════════════════════════════════════════════════
+
+DESIGN IMPROVEMENTS
+-------------------
+The mobile app has been updated to closely match the web design:
+
+✅ VISUAL DESIGN
+----------------
+- Modern card-based layouts with rounded corners
+- Shadow effects for depth
+- Consistent color scheme (Black & Yellow)
+- Professional typography
+- Smooth transitions between screens
+- Responsive touch interactions
+
+✅ HOME SCREEN
+--------------
+- Clean header with offRez logo (off=black, Rez=yellow)
+- Menu button in header
+- Hero section with app title and tagline
+- 2-column grid of service cards
+- Each service card has:
+  * Icon/emoji indicator
+  * Service name
+  * Hover/touch effects
+  * Rounded corners with shadows
+
+✅ ACCOMMODATION LISTINGS
+-------------------------
+- Styled header with back button
+- Search bar with search icon button
+- Modern accommodation cards showing:
+  * Property image (if available)
+  * Title
+  * Price (in yellow)
+  * Star ratings (in gold/orange)
+  * Review count
+  * Property badges (gender, room type)
+  * Rounded corners with shadows
+- Fixed filter bar at bottom (10% height):
+  * Horizontal scrollable filters
+  * Color-coded buttons:
+    - Yellow: Gender filters
+    - Gray: Room type filters
+    - Blue: Overnight filter
+
+✅ ACCOMMODATION DETAILS
+------------------------
+- Full-width image display
+- Professional content card with:
+  * Property title
+  * Rating stars and review count
+  * Large price display (in yellow)
+  * Full description
+  * Property details grid:
+    - Gender type
+    - Room type
+    - Available spaces
+    - Distance to campus
+  * Feature badges
+  * Styled "Contact Landlord" button
+  * Map placeholder
+  * Reviews section with styled review cards
+
+✅ UNIVERSITY/CITY SELECTION
+----------------------------
+- Card-based list items
+- Each card shows:
+  * Name in bold
+  * Location icon with city
+  * Admin fee (for universities)
+  * Rounded corners with shadows
+- Touch-friendly spacing
+- Clean, organized layout
+
+✅ LOGIN & SIGNUP
+-----------------
+- Modern form design with:
+  * Large logo at top
+  * White card containing form fields
+  * Styled input fields with padding
+  * Large yellow button
+  * Link to alternate action (signup/login)
+- Professional, app-like appearance
+- Proper spacing and hierarchy
+
+✅ RESPONSIVE ELEMENTS
+----------------------
+- Proper touch targets (minimum 48dp)
+- Scrollable content areas
+- Fixed headers and footers
+- Smooth animations
+- Loading indicators
+- Error messages with better styling
+
+═══════════════════════════════════════════════════════════════
+
+RUNNING THE MOBILE APP
+-----------------------
+
+OPTION 1: PowerShell Script (Recommended)
+------------------------------------------
+.\run_mobile.ps1
+
+OPTION 2: Manual Launch
+-----------------------
+.\.venv\Scripts\activate
+cd mobile_app
+python main.py
+
+IMPORTANT: Make sure Django backend is running first!
+Run in another terminal: .\start.ps1
+
+═══════════════════════════════════════════════════════════════
+
+FEATURES MATCHING WEB
+---------------------
+
+✅ HOME PAGE
+- 2-column grid layout
+- 6 service categories
+- Matching color scheme
+- Similar card designs
+
+✅ NAVIGATION
+- Back buttons on all screens
+- Menu with all options
+- Smooth screen transitions
+- Breadcrumb-style navigation
+
+✅ SEARCH & FILTERS
+- Search bar on listing pages
+- Filter bar at bottom (10% height, 100% width)
+- Same filter options as web:
+  * Boys Only
+  * Girls Only
+  * All
+  * Mixed Gender
+  * Single Room
+  * 2 Sharing
+  * Overnight
+
+✅ PROPERTY CARDS
+- Image display
+- Title and description
+- Price prominently displayed
+- Rating stars
+- Review count
+- Property badges
+- Distance to campus
+
+✅ DETAIL VIEW
+- Image gallery
+- Complete property information
+- Rating and reviews
+- Contact landlord button
+- Map placeholder
+- Review submission
+- Amenities list
+
+✅ AUTHENTICATION
+- Login screen
+- Signup screen with user type selection
+- Profile management
+- Dashboard based on user type
+
+✅ PAYMENT SYSTEM
+- Admin fee calculation
+- Payment instructions
+- Confirmation submission
+- Contact tracking
+
+═══════════════════════════════════════════════════════════════
+
+DESIGN ELEMENTS MATCHING WEB
+-----------------------------
+
+COLORS:
+-------
+- Primary Black: #000000 (0, 0, 0, 1)
+- Primary Yellow: #FFD700 (1, 0.84, 0, 1)
+- White: #FFFFFF (1, 1, 1, 1)
+- Light Gray: #F8F9FA (0.97, 0.97, 0.97, 1)
+- Dark Gray: #212529 (0.13, 0.14, 0.15, 1)
+
+TYPOGRAPHY:
+-----------
+- Logo: 28sp-42sp, Bold
+- Page Titles: 20sp-28sp, Bold
+- Card Titles: 16sp-17sp, Bold
+- Body Text: 14sp-15sp, Regular
+- Small Text: 12sp-13sp, Regular
+
+SPACING:
+--------
+- Card Padding: 15-25dp
+- Grid Spacing: 15-20dp
+- Button Height: 50-60dp
+- Card Border Radius: 10-15dp
+
+SHADOWS:
+--------
+- Subtle shadow on all cards (0, 0, 0, 0.1)
+- 2dp offset for depth effect
+
+═══════════════════════════════════════════════════════════════
+
+TESTING THE APP
+---------------
+
+1. START BACKEND
+   Open Terminal 1:
+   > .\start.ps1
+   
+   Wait for: "Starting development server at http://127.0.0.1:8000/"
+
+2. START MOBILE APP
+   Open Terminal 2:
+   > .\run_mobile.ps1
+
+3. TEST FEATURES
+   ✓ Browse home page service cards
+   ✓ Select Student Accommodation
+   ✓ Choose a university
+   ✓ View accommodation listings
+   ✓ Use search functionality
+   ✓ Try filter buttons at bottom
+   ✓ View accommodation details
+   ✓ Check login/signup screens
+   ✓ Test navigation flow
+
+═══════════════════════════════════════════════════════════════
+
+COMPARISON WITH WEB
+-------------------
+
+SIMILARITIES:
+-------------
+✅ Same color scheme (Black & Yellow)
+✅ 2-column grid layout on home
+✅ Card-based designs
+✅ Filter bar at bottom (10% height)
+✅ Search functionality
+✅ Rating stars in yellow/gold
+✅ Price in yellow color
+✅ Badges for property features
+✅ Professional, modern look
+✅ Clean white backgrounds
+✅ Rounded corners on cards
+✅ Shadow effects for depth
+
+MOBILE-SPECIFIC:
+----------------
+✓ Optimized for touch interactions
+✓ Larger touch targets (48dp minimum)
+✓ Mobile-friendly font sizes
+✓ Vertical scrolling layout
+✓ Fixed bottom filter bar
+✓ Slide transitions
+✓ Mobile screen dimensions
+
+═══════════════════════════════════════════════════════════════
+
+SCREEN FLOW
+-----------
+
+Home Screen
+    ├─> Student Accommodation
+    │       ├─> University Selection
+    │       │       └─> Accommodation List
+    │       │               └─> Detail View
+    │       │                       └─> Contact/Payment
+    │
+    ├─> Long-term Accommodation
+    │       ├─> City Selection
+    │       │       └─> Accommodation List
+    │       │               └─> Detail View
+    │
+    ├─> Short-term Accommodation (same as Long-term)
+    ├─> Real Estate (direct to list)
+    ├─> Resorts (direct to list)
+    └─> Shops to Rent (direct to list)
+
+Menu Options
+    ├─> About Us
+    ├─> Contact Us
+    ├─> Login
+    ├─> Sign Up
+    ├─> Dashboard (if logged in)
+    └─> Profile (if logged in)
+
+═══════════════════════════════════════════════════════════════
+
+BUILDING FOR PRODUCTION
+------------------------
+
+ANDROID APK:
+------------
+1. Install buildozer:
+   pip install buildozer
+
+2. Create buildozer.spec:
+   buildozer init
+
+3. Edit buildozer.spec:
+   - Set app name: offRez
+   - Set package: com.offrez.accommodation
+   - Set version: 1.0.0
+   - Add permissions: INTERNET
+
+4. Build:
+   buildozer android debug
+
+IOS IPA:
+--------
+1. Install kivy-ios
+2. Configure Xcode project
+3. Build with toolchain
+
+═══════════════════════════════════════════════════════════════
+
+TROUBLESHOOTING
+---------------
+
+Issue: App doesn't connect to backend
+Solution: 
+- Ensure Django is running (.\start.ps1)
+- Check API_BASE in main.py (should be http://127.0.0.1:8000/api)
+- For real devices, use your computer's IP address
+
+Issue: Images not loading
+Solution:
+- Check internet connection
+- Verify image URLs in database
+- Check CORS settings in Django
+
+Issue: Touch not working on cards
+Solution:
+- Cards use custom touch handlers
+- Try clicking directly on card content
+- Check console for errors
+
+Issue: App window too small/large
+Solution:
+- App auto-sizes to 400x700 on desktop
+- On mobile, it uses device screen size
+- Can be adjusted in build() method
+
+═══════════════════════════════════════════════════════════════
+
+CUSTOMIZATION
+-------------
+
+To change colors:
+- Edit color constants at top of main.py:
+  BLACK = (0, 0, 0, 1)
+  YELLOW = (1, 0.84, 0, 1)
+  etc.
+
+To change layouts:
+- Modify card widgets (ServiceCard, AccommodationCard)
+- Adjust spacing and padding values (dp() units)
+- Update size_hint values for proportions
+
+To add new features:
+- Create new Screen class
+- Add to ScreenManager in build()
+- Create navigation links
+
+═══════════════════════════════════════════════════════════════
+
+PERFORMANCE TIPS
+----------------
+
+✓ Images are loaded asynchronously (AsyncImage)
+✓ Cards use efficient canvas drawing
+✓ Scrolling is optimized with size_hint_y=None
+✓ Touch handlers prevent event bubbling
+✓ API calls use proper error handling
+✓ Loading indicators during data fetch
+
+═══════════════════════════════════════════════════════════════
+
+FEEDBACK & SUPPORT
+------------------
+
+The mobile app now matches the web design closely with:
+- Professional card layouts
+- Consistent branding (Black & Yellow)
+- Smooth user experience
+- All features from web app
+- Mobile-optimized interactions
+
+Enjoy your offRez mobile experience!
+
+═══════════════════════════════════════════════════════════════
